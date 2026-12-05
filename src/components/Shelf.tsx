@@ -20,6 +20,18 @@ export function Shelf({ installPrompt, onInstall }: { installPrompt: boolean; on
         <p className="mx-auto mt-2 max-w-xl text-[0.98rem] italic ink-muted">
           Uma trilogia interativa sobre Engenharia, Ciência e Análise de Dados, contada pelos grandes clássicos.
         </p>
+        <button
+          onClick={() => navigate({ name: 'settings' })}
+          className="card mx-auto mt-4 flex max-w-xl items-start gap-3 p-3 text-left"
+          aria-label="Onde seus dados ficam salvos: saiba mais em Ajustes"
+        >
+          <span className="text-2xl leading-none" aria-hidden="true">🔒</span>
+          <span className="text-[0.88rem] leading-snug">
+            <strong className="font-display">Onde ficam seus dados:</strong> progresso, desafios, anotações e preferências ficam salvos{' '}
+            <strong>só neste aparelho</strong>, no banco IndexedDB “literadados” do navegador. Nada é enviado para servidores. Limpar os dados do
+            navegador apaga o progresso. <span className="underline">Saiba mais</span>
+          </span>
+        </button>
       </header>
 
       {/* livro aberto */}
@@ -114,9 +126,7 @@ export function Shelf({ installPrompt, onInstall }: { installPrompt: boolean; on
             📲 Instalar o Literadados no celular
           </button>
         )}
-        <button className="mt-4 block w-full text-center text-xs underline ink-muted" onClick={() => navigate({ name: 'settings' })}>
-          Funciona offline · seu progresso fica salvo só neste aparelho (IndexedDB do navegador). Saiba mais em Ajustes
-        </button>
+        <p className="mt-4 text-center text-xs ink-muted">Funciona offline · dados salvos só neste aparelho (IndexedDB do navegador)</p>
       </section>
       <BottomNav active="shelf" />
     </div>

@@ -4,6 +4,8 @@ Livro interativo que transforma o aprendizado técnico de **Engenharia, Ciência
 
 ![Thumbnail do Literadados](public/og-image.png)
 
+> 🔒 **Aviso sobre os dados:** tudo o que você registra no app (progresso, desafios, anotações e preferências) fica salvo **somente no seu aparelho**, no banco **IndexedDB `literadados`** do navegador. Nada é enviado para servidores. Veja os detalhes em [Onde ficam os dados cadastrados](#onde-ficam-os-dados-cadastrados).
+
 > “A Engenharia constrói o submarino blindado para atravessar o desconhecido; a Ciência é a mente curiosa que mergulha em cada mistério para entender como ele funciona; e a Análise é o Pequeno Príncipe, onde o essencial é invisível aos olhos.”
 
 ## A trilogia
@@ -55,7 +57,7 @@ O app explica isso em **Ajustes › Onde ficam seus dados**, e há avisos curtos
 
 ## Design
 
-A identidade visual segue a imagem de referência em [`docs/referencia-visual.png`](docs/referencia-visual.png): livro antigo aberto, páginas de pergaminho, moldura de couro com filete dourado, faixas (ribbons) com pontas dobradas, títulos em serifa (Playfair Display + Lora) e três atmosferas de cor — oceano turquesa, floresta violeta e pôr do sol com noite estrelada. As ilustrações dos livros são recortes dessa imagem.
+A identidade visual segue a imagem de referência em [`docs/referencia-visual.png`](docs/referencia-visual.png): livro antigo aberto, páginas de pergaminho, moldura de couro com filete dourado, faixas (ribbons) com pontas dobradas, títulos em serifa (Playfair Display + Lora) e três atmosferas de cor — oceano turquesa, floresta violeta e pôr do sol com noite estrelada. As capas dos livros são recortes dessa imagem, e cada um dos 15 capítulos tem uma ilustração própria em SVG ([`src/components/ChapterArt.tsx`](src/components/ChapterArt.tsx)) ligada ao seu conteúdo: as redes do Nautilus, a hélice e o filtro, os compartimentos Bronze/Silver/Gold, a garrafa “Beba-me”, o sorriso do Gato, o tribunal de cartas, a mesa do chá, a rosa sob a redoma, o carneiro na caixa, o acendedor de lampiões, os baobás e a raposa.
 
 ## Rodando localmente
 

@@ -11,6 +11,7 @@ import { GameRenderer } from '../games'
 import { requestFlip } from './PageFlip'
 import { books } from '../data/books'
 import { navigate } from '../lib/router'
+import { ChapterArt } from './ChapterArt'
 
 /** Moldura de uma página de pergaminho com rolagem interna. */
 export function PageShell({
@@ -54,10 +55,20 @@ export function PageShell({
   )
 }
 
-function ArtBanner({ book, children, tall = false }: { book: Book; children?: React.ReactNode; tall?: boolean }) {
+function ArtBanner({
+  book,
+  children,
+  tall = false,
+  art,
+}: {
+  book: Book
+  children?: React.ReactNode
+  tall?: boolean
+  art?: React.ReactNode
+}) {
   return (
     <div className={`relative -mx-1 overflow-hidden rounded-xl gold-rule ${tall ? 'aspect-[4/3]' : 'aspect-[16/8]'}`}>
-      <img src={book.cover} alt="" className="h-full w-full object-cover" draggable={false} />
+      {art ?? <img src={book.cover} alt="" className="h-full w-full object-cover" draggable={false} />}
       <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, transparent 45%, ${book.theme.deep}dd)` }} />
       {children}
     </div>
@@ -172,7 +183,7 @@ export function StoryPage({ book, chapter, isStatic }: { book: Book; chapter: Ch
   }
   return (
     <article>
-      <ArtBanner book={book}>
+      <ArtBanner book={book} art={<ChapterArt chapterId={chapter.id} title={chapter.title} />}>
         <div className="absolute bottom-2 left-3 right-3 flex items-end justify-between text-[#fff8e6]">
           <span className="font-display text-5xl font-extrabold leading-none drop-shadow">{chapter.number}</span>
           <span className="chip !border-[#f0cf7a]/70 !bg-black/30 !text-[#fff8e6]">{chapter.topic}</span>
