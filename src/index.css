@@ -1,0 +1,354 @@
+@import 'tailwindcss';
+
+/*
+ * Design system extraído da imagem de referência "Os Pilares de Dados":
+ * livro antigo aberto, páginas de pergaminho creme, moldura de couro marrom com filete dourado,
+ * faixas (ribbons) creme com contorno marrom, títulos em serifa escura e três atmosferas:
+ * oceano turquesa (Engenharia), floresta mágica violeta (Ciência) e pôr do sol/noite estrelada (Análise).
+ */
+
+@theme {
+  --font-display: 'Playfair Display', 'Georgia', serif;
+  --font-serif: 'Lora', 'Georgia', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-parchment-50: #fdf9ef;
+  --color-parchment-100: #fbf5e8;
+  --color-parchment-200: #f6ebd3;
+  --color-parchment-300: #efdcb6;
+  --color-parchment-400: #e3c793;
+  --color-leather-300: #b07a43;
+  --color-leather-500: #8a5a2b;
+  --color-leather-700: #5b3a1e;
+  --color-leather-900: #3a2412;
+  --color-gold-300: #f0cf7a;
+  --color-gold-500: #c8913e;
+  --color-gold-700: #93652a;
+  --color-ink-700: #3b3a4a;
+  --color-ink-900: #24233a;
+  --color-navy-700: #2a3a5c;
+  --color-navy-900: #172038;
+  --color-ocean-300: #6fe3f0;
+  --color-ocean-500: #2e9aa6;
+  --color-ocean-700: #1f6f78;
+  --color-ocean-900: #0e3b4a;
+  --color-wonder-300: #d9a6f2;
+  --color-wonder-500: #8e5bc7;
+  --color-wonder-700: #6b3fa0;
+  --color-wonder-900: #3a1f5e;
+  --color-sunset-300: #f7c97a;
+  --color-sunset-500: #f2a65a;
+  --color-sunset-700: #e0743f;
+  --color-star-400: #f5c542;
+}
+
+/* ---------- modos de leitura ---------- */
+:root,
+[data-theme='dia'] {
+  --app-bg: #fbf5e8;
+  --page-bg: #f6ebd3;
+  --page-bg-2: #efdcb6;
+  --page-ink: #2b2a3a;
+  --page-muted: #6b5a45;
+  --page-line: rgba(138, 90, 43, 0.28);
+  --card-bg: rgba(255, 250, 238, 0.75);
+  --frame-1: #8a5a2b;
+  --frame-2: #5b3a1e;
+  --font-scale: 1;
+  color-scheme: light;
+}
+[data-theme='sepia'] {
+  --app-bg: #ecdcbc;
+  --page-bg: #e9d2a6;
+  --page-bg-2: #dcbd86;
+  --page-ink: #3a2412;
+  --page-muted: #6e4f2c;
+  --page-line: rgba(91, 58, 30, 0.35);
+  --card-bg: rgba(250, 236, 205, 0.7);
+  --frame-1: #7a4d24;
+  --frame-2: #4a2e16;
+  color-scheme: light;
+}
+[data-theme='noite'] {
+  --app-bg: #121a2e;
+  --page-bg: #1f2740;
+  --page-bg-2: #182036;
+  --page-ink: #f1e6cf;
+  --page-muted: #c2b293;
+  --page-line: rgba(240, 207, 122, 0.25);
+  --card-bg: rgba(42, 52, 84, 0.7);
+  --frame-1: #6e4a26;
+  --frame-2: #3a2412;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background-color: var(--app-bg);
+  color: var(--page-ink);
+  font-family: var(--font-serif);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* textura de papel (ruído SVG + manchas suaves), funciona offline */
+.paper {
+  background-color: var(--page-bg);
+  background-image:
+    radial-gradient(ellipse at 15% 10%, rgba(255, 255, 255, 0.35), transparent 55%),
+    radial-gradient(ellipse at 90% 95%, rgba(139, 94, 52, 0.16), transparent 50%),
+    radial-gradient(ellipse at 0% 100%, rgba(139, 94, 52, 0.12), transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: var(--page-ink);
+}
+[data-theme='noite'] .paper {
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(255, 240, 200, 0.6), transparent),
+    radial-gradient(1px 1px at 70% 15%, rgba(255, 240, 200, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 85% 60%, rgba(255, 240, 200, 0.45), transparent),
+    radial-gradient(1px 1px at 35% 80%, rgba(255, 240, 200, 0.4), transparent),
+    radial-gradient(ellipse at 50% 0%, rgba(80, 100, 160, 0.35), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .85 0 0 0 0 .7 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* verso da folha durante a virada */
+.paper-back {
+  background-color: var(--page-bg-2);
+  background-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.08), transparent 18%, transparent 82%, rgba(0, 0, 0, 0.12)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* moldura de couro com filete dourado, como as bordas do livro da imagem */
+.leather {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 40%),
+    radial-gradient(ellipse at 50% 0%, var(--frame-1), var(--frame-2));
+  box-shadow:
+    inset 0 0 0 2px rgba(240, 207, 122, 0.55),
+    inset 0 0 0 5px rgba(58, 36, 18, 0.6),
+    inset 0 0 18px rgba(0, 0, 0, 0.45),
+    0 10px 30px rgba(58, 36, 18, 0.35);
+}
+.gold-rule {
+  box-shadow:
+    0 0 0 1px rgba(200, 145, 62, 0.75),
+    0 0 0 4px var(--page-bg),
+    0 0 0 5px rgba(200, 145, 62, 0.45);
+}
+.card {
+  background: var(--card-bg);
+  border: 1.5px solid var(--page-line);
+  border-radius: 14px;
+}
+.ink-muted {
+  color: var(--page-muted);
+}
+.reading {
+  font-size: calc(1.02rem * var(--font-scale));
+  line-height: 1.72;
+}
+.reading p + p {
+  margin-top: 0.9em;
+}
+.drop-cap::first-letter {
+  float: left;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 3.4em;
+  line-height: 0.85;
+  padding: 0.06em 0.12em 0 0;
+  color: var(--book-primary, #8a5a2b);
+}
+
+/* botões táteis */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition:
+    transform 0.12s ease,
+    filter 0.2s ease,
+    background 0.2s;
+  user-select: none;
+}
+.btn:active {
+  transform: scale(0.96);
+}
+.btn-primary {
+  background: linear-gradient(180deg, var(--book-primary, #8a5a2b), var(--book-deep, #5b3a1e));
+  color: #fff8e6;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(240, 207, 122, 0.6),
+    0 3px 8px rgba(0, 0, 0, 0.25);
+}
+.btn-ghost {
+  background: var(--card-bg);
+  color: var(--page-ink);
+  border: 1.5px solid var(--page-line);
+}
+.btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid var(--page-line);
+  background: var(--card-bg);
+}
+
+/* código */
+.code-surface {
+  background: #1b2333;
+  color: #e9e1cf;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(200, 145, 62, 0.5),
+    0 4px 14px rgba(0, 0, 0, 0.25);
+}
+.hljs-keyword,
+.hljs-built_in,
+.hljs-selector-tag {
+  color: #f0cf7a;
+}
+.hljs-string,
+.hljs-attr {
+  color: #8fe3b0;
+}
+.hljs-number,
+.hljs-literal {
+  color: #f7a26b;
+}
+.hljs-comment {
+  color: #8d93a8;
+  font-style: italic;
+}
+.hljs-title,
+.hljs-title.function_,
+.hljs-section {
+  color: #6fe3f0;
+}
+.hljs-type,
+.hljs-params {
+  color: #d9a6f2;
+}
+.hljs-meta,
+.hljs-symbol,
+.hljs-variable {
+  color: #f2a65a;
+}
+
+/* fluxo animado nos diagramas */
+@keyframes flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+.flow-line {
+  stroke-dasharray: 6 4;
+  animation: flow 1.1s linear infinite;
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.pop {
+  animation: pop 0.25s ease-out both;
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.sheet-in {
+  animation: sheet-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+.shake {
+  animation: shake 0.3s ease;
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.35;
+  }
+}
+.twinkle {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+.safe-top {
+  padding-top: max(0.25rem, env(safe-area-inset-top));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* impressão do Diário de Bordo (exportar como PDF) */
+@media print {
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-area {
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+    box-shadow: none !important;
+  }
+}
