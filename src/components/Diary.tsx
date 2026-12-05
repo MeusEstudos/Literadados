@@ -3,6 +3,7 @@ import { buildReport, download, reportToMarkdown, reportToPng } from '../lib/rep
 import { useAllGames, useAllProgress, usePrefs } from '../lib/hooks'
 import { navigate } from '../lib/router'
 import { Corners, Flourish, Ribbon } from './Ornaments'
+import { DataInfo } from './DataInfo'
 import { tapSound } from '../lib/feedback'
 
 export function Diary() {
@@ -135,6 +136,9 @@ export function Diary() {
               <li key={r}>{r}</li>
             ))}
           </ol>
+          <div className="no-print mt-6 border-t border-[var(--page-line)] pt-3">
+            <DataInfo compact />
+          </div>
         </div>
       </div>
 

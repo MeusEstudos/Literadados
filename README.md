@@ -23,6 +23,28 @@ Cada capítulo tem quatro camadas:
 
 Mais: **referências** por capítulo (incluindo os arquivos da pasta “Engenharia, ciência e análise de dados” do Google Drive), **anotações**, e o **Diário de Bordo**, um relatório de aprendizado com % de leitura, desafios vencidos, conceitos dominados, metáforas aprendidas e próximos passos, exportável em **Markdown, imagem PNG, PDF (impressão)** ou compartilhável.
 
+## Onde ficam os dados cadastrados
+
+O Literadados **não tem servidor, conta nem login**. Tudo o que o leitor registra fica salvo **somente no aparelho e no navegador** em que o app é usado:
+
+| O quê | Onde | Detalhe |
+|---|---|---|
+| Páginas lidas e última página de cada livro | IndexedDB `literadados`, tabela `progress` | uma linha por livro |
+| Desafios vencidos, melhor pontuação e tentativas | IndexedDB `literadados`, tabela `games` | uma linha por capítulo |
+| Anotações dos capítulos | IndexedDB `literadados`, tabela `notes` | texto e data de cada anotação |
+| Nome no Diário de Bordo, modo de leitura, fonte, som e vibração | IndexedDB `literadados`, tabela `settings` | registro `prefs` |
+| Arquivos do app (livros, ilustrações, fontes) | Cache Storage do service worker | permite o uso offline |
+
+O banco é criado pelo [Dexie](https://dexie.org/) (esquema em [`src/db.ts`](src/db.ts)). Consequências práticas:
+
+- **Nada é enviado para a internet**: os dados não saem do aparelho.
+- Os dados **não sincronizam** entre celular, computador ou navegadores diferentes.
+- Limpar os dados do site no navegador, usar aba anônima ou desinstalar o app **apaga o progresso**. Em **Ajustes › Recomeçar a expedição** também é possível apagar tudo.
+- Para guardar uma cópia, exporte o **Diário de Bordo** em Markdown, imagem ou PDF.
+- Para inspecionar: DevTools do navegador › *Application* › *IndexedDB* › `literadados`.
+
+O app explica isso em **Ajustes › Onde ficam seus dados**, e há avisos curtos na estante, nas anotações e no Diário de Bordo.
+
 ## Tecnologia
 
 - **React 19 + TypeScript + Vite**, **Tailwind CSS v4**

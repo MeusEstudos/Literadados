@@ -114,7 +114,9 @@ export function Shelf({ installPrompt, onInstall }: { installPrompt: boolean; on
             📲 Instalar o Literadados no celular
           </button>
         )}
-        <p className="mt-4 text-center text-xs ink-muted">Funciona offline · seu progresso fica salvo só neste aparelho</p>
+        <button className="mt-4 block w-full text-center text-xs underline ink-muted" onClick={() => navigate({ name: 'settings' })}>
+          Funciona offline · seu progresso fica salvo só neste aparelho (IndexedDB do navegador). Saiba mais em Ajustes
+        </button>
       </section>
       <BottomNav active="shelf" />
     </div>

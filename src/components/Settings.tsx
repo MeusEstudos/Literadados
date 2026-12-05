@@ -3,6 +3,7 @@ import { resetAll, savePrefs } from '../db'
 import { usePrefs } from '../lib/hooks'
 import { BottomNav } from './BottomNav'
 import { Corners, Ribbon } from './Ornaments'
+import { DataInfo } from './DataInfo'
 
 export function Settings() {
   const prefs = usePrefs()
@@ -55,6 +56,12 @@ export function Settings() {
           <button className="btn btn-ghost text-sm" onClick={() => savePrefs({ haptics: !prefs.haptics })}>
             {prefs.haptics ? '📳 Vibração' : '📴 Sem vibração'}
           </button>
+        </div>
+        <div id="dados" className="border-t border-[var(--page-line)] pt-4">
+          <span className="font-display font-bold">🔒 Onde ficam seus dados</span>
+          <div className="mt-2">
+            <DataInfo />
+          </div>
         </div>
         <div className="border-t border-[var(--page-line)] pt-4">
           <span className="font-display font-bold">Recomeçar a expedição</span>
