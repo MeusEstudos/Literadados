@@ -2,6 +2,8 @@
 
 # Literadados: Os Pilares de Dados, uma jornada literária
 
+[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
 Livro interativo (PWA, funciona offline) que transforma o aprendizado técnico de **Engenharia, Ciência e Análise de Dados** em jornadas narrativas inspiradas em três clássicos da literatura.
 
 **Acesse:** https://meusestudos.github.io/Literadados/
@@ -51,7 +53,7 @@ Há também **referências** por capítulo (incluindo os arquivos da pasta “En
 - **Mobile-first**: controles na zona do polegar, gaveta inferior para as camadas, modos **Dia / Sépia / Noite**, ajuste do tamanho do texto, som de papel sintetizado e vibração, ambos desligáveis.
 - **Telas largas**: no computador e no tablet deitado, o livro aparece aberto em duas páginas, com a capa e o progresso na página esquerda.
 - **Instalável e offline**: depois da primeira visita, o app inteiro (livros, ilustrações, fontes e jogos) funciona sem internet.
-- **Rodapé** com os direitos autorais e o link para o LinkedIn da autora em todas as telas principais.
+- **Rodapé** em todas as telas principais com “© 2026 Desenvolvido por Marina Micas Jardim.” (link para o LinkedIn da autora) e, logo abaixo, o selo da licença CC BY-NC-SA 4.0, que leva ao texto da licença.
 
 ## Onde ficam os dados cadastrados
 
@@ -122,6 +124,7 @@ Para publicar numa subpasta, defina `BASE_PATH` no build, por exemplo `BASE_PATH
 ```
 .github/workflows/deploy.yml   build e publicação no GitHub Pages a cada push na main
 docs/referencia-visual.png     imagem de referência do design
+LICENSE.md                     licença CC BY-NC-SA 4.0 (texto completo)
 index.html                     título, descrição, favicon e tags de compartilhamento (og/twitter)
 vite.config.ts                 base path, manifesto do PWA e regras de cache do Workbox
 public/                        favicon, ícones do PWA e thumbnail (og-image.png/.jpg)
@@ -243,7 +246,7 @@ O esquema está em [`src/db.ts`](src/db.ts) (`db.version(1).stores({...})`). Par
 
 ### Textos e rodapé
 
-- O rodapé está em [`src/components/Footer.tsx`](src/components/Footer.tsx) e aparece na estante, no Diário de Bordo, nos Ajustes, no menu do leitor, na capa e na página final de cada livro.
+- O rodapé (autoria e selo da licença, desenhado em SVG para funcionar offline) está em [`src/components/Footer.tsx`](src/components/Footer.tsx) e aparece na estante, no Diário de Bordo, nos Ajustes, no menu do leitor, na capa e na página final de cada livro.
 - Título, descrição e textos de compartilhamento ficam em `index.html` (tags `og:` e `twitter:`) e o nome do app instalado em `vite.config.ts`.
 
 ### Verificação antes de publicar
@@ -297,8 +300,15 @@ Se o repositório for renomeado, ajuste o `BASE_PATH` no workflow e os endereço
 
 ## Licença
 
-Este projeto **não é de código aberto**. Todos os direitos sobre o código, os textos, as ilustrações e o design são reservados a Marina Micas Jardim. Não é permitido copiar, modificar, redistribuir ou criar obras derivadas sem autorização prévia e por escrito. Veja o arquivo [`LICENSE`](LICENSE). No `package.json`, o campo `license` é `UNLICENSED` (sem licença concedida).
+Copyright © 2026 Marina Micas Jardim | marinamicas
 
-As bibliotecas de terceiros usadas pelo projeto mantêm suas próprias licenças.
+Este projeto está licenciado sob a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
 
-Todos os direitos reservados © [Marina Micas Jardim](https://www.linkedin.com/in/marinamicas/) 2026
+- **Compartilhar e adaptar:** você pode copiar, redistribuir e criar modificações a partir deste código.
+- **Dar os devidos créditos:** atribua a autoria a Marina Micas Jardim | marinamicas, indique se houve alterações e inclua um link para https://github.com/MeusEstudos/Literadados.
+- **Uso não comercial:** não é permitido usar este material ou suas modificações para fins comerciais.
+- **Compartilha igual:** modificações devem ser distribuídas sob esta mesma licença.
+
+Consulte o arquivo [LICENSE](./LICENSE.md) ou o [texto oficial da licença](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode). No `package.json`, o campo `license` usa o identificador SPDX `CC-BY-NC-SA-4.0`. As bibliotecas de terceiros usadas pelo projeto mantêm suas próprias licenças.
+
+© 2026 Desenvolvido por [Marina Micas Jardim](https://www.linkedin.com/in/marinamicas/).
