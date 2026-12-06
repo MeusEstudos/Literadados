@@ -35,7 +35,6 @@ export interface CodeLayer {
 export interface DiagramNode {
   id: string
   label: string
-  icon: string
   /** posição em % (0–100) dentro do diagrama */
   x: number
   y: number
@@ -65,7 +64,7 @@ export interface SortGame {
   type: 'sort'
   title: string
   prompt: string
-  buckets: { id: string; label: string; icon: string }[]
+  buckets: { id: string; label: string }[]
   items: { label: string; bucket: string; why: string }[]
   success: string
 }

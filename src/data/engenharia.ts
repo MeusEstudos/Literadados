@@ -3,6 +3,7 @@ import nautilus from '../assets/art/nautilus.webp'
 import pipes from '../assets/art/pipes.webp'
 import { drive, ext } from './references'
 
+/** Livro 1: Engenharia de Dados contada por Vinte Mil Léguas Submarinas (5 capítulos). */
 export const engenharia: Book = {
   id: 'engenharia',
   order: 1,
@@ -82,12 +83,12 @@ if __name__ == "__main__":
         title: 'Ingestão em um e-commerce',
         context: 'Toque em cada compartimento para ver o papel dele na coleta.',
         nodes: [
-          { id: 'app', label: 'App / Site', icon: '🛒', x: 14, y: 18, detail: 'Gera eventos de clique e carrinho enviados por push para um tópico de mensagens.' },
-          { id: 'oltp', label: 'Banco de pedidos', icon: '🗄️', x: 14, y: 52, detail: 'PostgreSQL transacional. O CDC (ex.: Debezium) lê o WAL e publica cada INSERT/UPDATE.' },
-          { id: 'api', label: 'API de frete', icon: '🌐', x: 14, y: 84, detail: 'API REST de parceiro consultada por pull a cada hora, com paginação e retentativas.' },
-          { id: 'fila', label: 'Fila de eventos', icon: '📨', x: 50, y: 34, detail: 'Kafka/PubSub recebe eventos e desacopla quem produz de quem consome.' },
-          { id: 'ingest', label: 'Job de ingestão', icon: '⚙️', x: 50, y: 78, detail: 'Script Python agendado que extrai, carimba metadados e grava Parquet.' },
-          { id: 'landing', label: 'Data Lake · landing', icon: '🪣', x: 86, y: 54, detail: 'Bucket S3/GCS com os dados brutos, imutáveis e particionados por data.' },
+          { id: 'app', label: 'App / Site', x: 14, y: 18, detail: 'Gera eventos de clique e carrinho enviados por push para um tópico de mensagens.' },
+          { id: 'oltp', label: 'Banco de pedidos', x: 14, y: 52, detail: 'PostgreSQL transacional. O CDC (ex.: Debezium) lê o WAL e publica cada INSERT/UPDATE.' },
+          { id: 'api', label: 'API de frete', x: 14, y: 84, detail: 'API REST de parceiro consultada por pull a cada hora, com paginação e retentativas.' },
+          { id: 'fila', label: 'Fila de eventos', x: 50, y: 34, detail: 'Kafka/PubSub recebe eventos e desacopla quem produz de quem consome.' },
+          { id: 'ingest', label: 'Job de ingestão', x: 50, y: 78, detail: 'Script Python agendado que extrai, carimba metadados e grava Parquet.' },
+          { id: 'landing', label: 'Data Lake · landing', x: 86, y: 54, detail: 'Bucket S3/GCS com os dados brutos, imutáveis e particionados por data.' },
         ],
         edges: [['app', 'fila'], ['oltp', 'fila'], ['api', 'ingest'], ['fila', 'landing'], ['ingest', 'landing']],
         caseStudy:
@@ -98,9 +99,9 @@ if __name__ == "__main__":
         title: 'Catalogue as amostras',
         prompt: 'O professor Aronnax precisa etiquetar cada amostra recolhida. Toque numa amostra e depois no compartimento certo.',
         buckets: [
-          { id: 'estruturado', label: 'Estruturado', icon: '📊' },
-          { id: 'semi', label: 'Semi\u00adestruturado', icon: '🧾' },
-          { id: 'nao', label: 'Não estrutu\u00adrado', icon: '🎞️' },
+          { id: 'estruturado', label: 'Estruturado' },
+          { id: 'semi', label: 'Semi\u00adestruturado' },
+          { id: 'nao', label: 'Não estrutu\u00adrado' },
         ],
         items: [
           { label: 'Tabela de pedidos no PostgreSQL', bucket: 'estruturado', why: 'Linhas e colunas com schema fixo.' },
@@ -172,12 +173,12 @@ where versao = 1                -- deduplica: fica a versão mais nova
         title: 'ELT em um banco digital',
         context: 'O fluxo do motor: do bruto ao dado confiável.',
         nodes: [
-          { id: 'core', label: 'Core bancário', icon: '🏦', x: 12, y: 30, detail: 'Sistema transacional com contas e transações (OLTP).' },
-          { id: 'cartoes', label: 'Processadora', icon: '💳', x: 12, y: 74, detail: 'Arquivos diários de transações de cartão enviados por SFTP.' },
-          { id: 'el', label: 'Extract + Load', icon: '🚚', x: 40, y: 52, detail: 'Airbyte/Fivetran copiam os dados brutos para o warehouse sem transformar.' },
-          { id: 'raw', label: 'Schema raw', icon: '🧱', x: 64, y: 22, detail: 'Tabelas brutas no BigQuery/Snowflake, idênticas à origem.' },
-          { id: 'dbt', label: 'dbt (Transform)', icon: '🔧', x: 64, y: 78, detail: 'Modelos SQL versionados no Git, com testes e documentação.' },
-          { id: 'marts', label: 'Marts', icon: '📈', x: 88, y: 50, detail: 'Tabelas prontas para risco, fraude e BI.' },
+          { id: 'core', label: 'Core bancário', x: 12, y: 30, detail: 'Sistema transacional com contas e transações (OLTP).' },
+          { id: 'cartoes', label: 'Processadora', x: 12, y: 74, detail: 'Arquivos diários de transações de cartão enviados por SFTP.' },
+          { id: 'el', label: 'Extract + Load', x: 40, y: 52, detail: 'Airbyte/Fivetran copiam os dados brutos para o warehouse sem transformar.' },
+          { id: 'raw', label: 'Schema raw', x: 64, y: 22, detail: 'Tabelas brutas no BigQuery/Snowflake, idênticas à origem.' },
+          { id: 'dbt', label: 'dbt (Transform)', x: 64, y: 78, detail: 'Modelos SQL versionados no Git, com testes e documentação.' },
+          { id: 'marts', label: 'Marts', x: 88, y: 50, detail: 'Tabelas prontas para risco, fraude e BI.' },
         ],
         edges: [['core', 'el'], ['cartoes', 'el'], ['el', 'raw'], ['raw', 'dbt'], ['dbt', 'marts']],
         caseStudy:
@@ -250,11 +251,11 @@ gold.write.format("delta").mode("overwrite").partitionBy("data") \\
         title: 'Lakehouse de uma rede varejista',
         context: 'Cada camada é um compartimento estanque.',
         nodes: [
-          { id: 'fontes', label: 'PDVs e e-commerce', icon: '🏬', x: 10, y: 50, detail: 'Vendas de 300 lojas físicas e do site.' },
-          { id: 'bronze', label: 'Bronze', icon: '🥉', x: 34, y: 50, detail: 'Arquivos brutos em Delta, append-only, com histórico completo.' },
-          { id: 'silver', label: 'Silver', icon: '🥈', x: 58, y: 50, detail: 'Pedidos limpos, clientes deduplicados, produtos padronizados.' },
-          { id: 'gold', label: 'Gold', icon: '🥇', x: 82, y: 26, detail: 'fato_vendas_diarias, dim_loja, dim_produto: Star Schema.' },
-          { id: 'bi', label: 'BI e ML', icon: '📊', x: 82, y: 76, detail: 'Power BI lê o Gold; cientistas usam o Silver para features.' },
+          { id: 'fontes', label: 'PDVs e e-commerce', x: 10, y: 50, detail: 'Vendas de 300 lojas físicas e do site.' },
+          { id: 'bronze', label: 'Bronze', x: 34, y: 50, detail: 'Arquivos brutos em Delta, append-only, com histórico completo.' },
+          { id: 'silver', label: 'Silver', x: 58, y: 50, detail: 'Pedidos limpos, clientes deduplicados, produtos padronizados.' },
+          { id: 'gold', label: 'Gold', x: 82, y: 26, detail: 'fato_vendas_diarias, dim_loja, dim_produto: Star Schema.' },
+          { id: 'bi', label: 'BI e ML', x: 82, y: 76, detail: 'Power BI lê o Gold; cientistas usam o Silver para features.' },
         ],
         edges: [['fontes', 'bronze'], ['bronze', 'silver'], ['silver', 'gold'], ['silver', 'bi'], ['gold', 'bi']],
         caseStudy:
@@ -265,9 +266,9 @@ gold.write.format("delta").mode("overwrite").partitionBy("data") \\
         title: 'Pressurize os compartimentos',
         prompt: 'Leve cada carga para a camada certa da arquitetura Medallion.',
         buckets: [
-          { id: 'bronze', label: 'Bronze', icon: '🥉' },
-          { id: 'silver', label: 'Silver', icon: '🥈' },
-          { id: 'gold', label: 'Gold', icon: '🥇' },
+          { id: 'bronze', label: 'Bronze' },
+          { id: 'silver', label: 'Silver' },
+          { id: 'gold', label: 'Gold' },
         ],
         items: [
           { label: 'JSON cru vindo da API, com duplicatas', bucket: 'bronze', why: 'Bruto e imutável: Bronze.' },
@@ -351,12 +352,12 @@ nautilus_pipeline()`,
         title: 'Pipeline de saúde pública com portão de qualidade',
         context: 'O DAG para se o casco tiver fissuras.',
         nodes: [
-          { id: 'sensor', label: 'Sensor de arquivo', icon: '⏱️', x: 10, y: 50, detail: 'Espera o arquivo diário (ex.: base do SIM) chegar ao bucket.' },
-          { id: 'extract', label: 'Extrair', icon: '📥', x: 30, y: 50, detail: 'Copia e converte o CSV para Parquet.' },
-          { id: 'gx', label: 'Validar (GX)', icon: '🛡️', x: 52, y: 50, detail: 'Nulos, unicidade, faixas e datas. Falhou? O DAG para e alerta.' },
-          { id: 'alerta', label: 'Alerta', icon: '🚨', x: 52, y: 86, detail: 'Mensagem no Slack/e-mail com o relatório de validação.' },
-          { id: 'dbt', label: 'dbt run', icon: '🔧', x: 74, y: 30, detail: 'Transforma e testa os modelos silver/gold.' },
-          { id: 'painel', label: 'Painel', icon: '📊', x: 90, y: 64, detail: 'Dashboard da secretaria atualizado só com dados aprovados.' },
+          { id: 'sensor', label: 'Sensor de arquivo', x: 10, y: 50, detail: 'Espera o arquivo diário (ex.: base do SIM) chegar ao bucket.' },
+          { id: 'extract', label: 'Extrair', x: 30, y: 50, detail: 'Copia e converte o CSV para Parquet.' },
+          { id: 'gx', label: 'Validar (GX)', x: 52, y: 50, detail: 'Nulos, unicidade, faixas e datas. Falhou? O DAG para e alerta.' },
+          { id: 'alerta', label: 'Alerta', x: 52, y: 86, detail: 'Mensagem no Slack/e-mail com o relatório de validação.' },
+          { id: 'dbt', label: 'dbt run', x: 74, y: 30, detail: 'Transforma e testa os modelos silver/gold.' },
+          { id: 'painel', label: 'Painel', x: 90, y: 64, detail: 'Dashboard da secretaria atualizado só com dados aprovados.' },
         ],
         edges: [['sensor', 'extract'], ['extract', 'gx'], ['gx', 'dbt'], ['gx', 'alerta'], ['dbt', 'painel']],
         caseStudy:
@@ -367,8 +368,8 @@ nautilus_pipeline()`,
         title: 'Inspeção do casco',
         prompt: 'Registros estão chegando ao Nautilus. Aprove os íntegros e barre os que trariam fissuras ao casco.',
         buckets: [
-          { id: 'ok', label: 'Aprovar', icon: '✅' },
-          { id: 'barrar', label: 'Barrar', icon: '⛔' },
+          { id: 'ok', label: 'Aprovar' },
+          { id: 'barrar', label: 'Barrar' },
         ],
         items: [
           { label: 'id=101 · idade=34 · data=2026-03-02', bucket: 'ok', why: 'Todos os campos válidos.' },
@@ -443,12 +444,12 @@ media_por_minuto = (
         title: 'Cidade inteligente: corrente e maré juntas',
         context: 'Arquitetura Lambda simplificada.',
         nodes: [
-          { id: 'iot', label: 'Sensores IoT', icon: '📡', x: 10, y: 50, detail: 'Catracas, semáforos e sensores de enchente enviando eventos.' },
-          { id: 'kafka', label: 'Kafka', icon: '🌊', x: 32, y: 50, detail: 'Log durável: tópicos particionados com retenção de 7 dias.' },
-          { id: 'stream', label: 'Spark Streaming', icon: '⚡', x: 58, y: 22, detail: 'Janelas de 1 minuto; dispara alerta se o nível do rio subir rápido.' },
-          { id: 'alerta', label: 'Alerta Defesa Civil', icon: '🚨', x: 86, y: 22, detail: 'Latência de segundos.' },
-          { id: 'batch', label: 'Job batch noturno', icon: '🌙', x: 58, y: 78, detail: 'Consolida o dia, recalcula indicadores e corrige atrasos.' },
-          { id: 'dw', label: 'Warehouse', icon: '🏛️', x: 86, y: 78, detail: 'Histórico confiável para planejamento urbano.' },
+          { id: 'iot', label: 'Sensores IoT', x: 10, y: 50, detail: 'Catracas, semáforos e sensores de enchente enviando eventos.' },
+          { id: 'kafka', label: 'Kafka', x: 32, y: 50, detail: 'Log durável: tópicos particionados com retenção de 7 dias.' },
+          { id: 'stream', label: 'Spark Streaming', x: 58, y: 22, detail: 'Janelas de 1 minuto; dispara alerta se o nível do rio subir rápido.' },
+          { id: 'alerta', label: 'Alerta Defesa Civil', x: 86, y: 22, detail: 'Latência de segundos.' },
+          { id: 'batch', label: 'Job batch noturno', x: 58, y: 78, detail: 'Consolida o dia, recalcula indicadores e corrige atrasos.' },
+          { id: 'dw', label: 'Warehouse', x: 86, y: 78, detail: 'Histórico confiável para planejamento urbano.' },
         ],
         edges: [['iot', 'kafka'], ['kafka', 'stream'], ['stream', 'alerta'], ['kafka', 'batch'], ['batch', 'dw']],
         caseStudy:

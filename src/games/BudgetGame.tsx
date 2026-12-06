@@ -3,6 +3,7 @@ import type { BudgetGame as Cfg } from '../types'
 import { formatMs } from '../lib/math'
 import { errorSound, successSound, tapSound, vibrate } from '../lib/feedback'
 import { ResultBanner, type GameProps } from './common'
+import { Icon } from '../components/Icon'
 
 /** Escolher componentes de um pipeline respeitando o SLA de latência e a durabilidade. */
 export function BudgetGame({ config, book, onFinish }: GameProps<Cfg>) {
@@ -72,7 +73,7 @@ export function BudgetGame({ config, book, onFinish }: GameProps<Cfg>) {
                   >
                     <span>
                       <span className="font-semibold">{opt.label}</span>
-                      {opt.durable && <span className="ml-1 text-xs">🛟 durável</span>}
+                      {opt.durable && <span className="ml-1 inline-flex items-center gap-0.5 text-xs"><Icon name="boia" size={12} /> durável</span>}
                       <span className="block text-xs opacity-75">{opt.note}</span>
                     </span>
                     <span className="shrink-0 font-mono text-xs">{formatMs(opt.ms)}</span>

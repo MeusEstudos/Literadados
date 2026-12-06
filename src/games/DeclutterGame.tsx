@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { DeclutterGame as Cfg } from '../types'
 import { errorSound, successSound, tapSound, vibrate } from '../lib/feedback'
 import { ResultBanner, type GameProps } from './common'
+import { Icon } from '../components/Icon'
 
 const MONTHS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
 const VALUES = [72, 78, 81, 76, 84, 88, 61, 86, 90, 93, 89, 97]
@@ -98,7 +99,7 @@ export function DeclutterGame({ config, book, onFinish }: GameProps<Cfg>) {
       <div className="mt-2 space-y-1.5">
         {config.items.map((it) => (
           <label key={it.id} className="card flex min-h-11 cursor-pointer items-center justify-between gap-3 px-3 py-2 text-sm">
-            <span>🏮 {it.label}</span>
+            <span className="flex items-center gap-1.5"><Icon name="lampiao" size={16} className="text-[#c8913e]" /> {it.label}</span>
             <input
               type="checkbox"
               className="h-5 w-5"

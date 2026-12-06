@@ -6,6 +6,7 @@ import yaml from 'highlight.js/lib/languages/yaml'
 import bash from 'highlight.js/lib/languages/bash'
 import type { CodeLayer } from '../types'
 import { tapSound, vibrate } from '../lib/feedback'
+import { Icon } from './Icon'
 
 hljs.registerLanguage('python', python)
 hljs.registerLanguage('sql', sql)
@@ -30,6 +31,7 @@ hljs.registerLanguage('dax', () => ({
   ],
 }))
 
+/** Camada "Ver Código": código com realce de sintaxe, botão de copiar e explicação. */
 export function CodeBlock({ code }: { code: CodeLayer }) {
   const [copied, setCopied] = useState(false)
   const html = useMemo(() => hljs.highlight(code.source, { language: code.language }).value, [code])
@@ -64,8 +66,8 @@ export function CodeBlock({ code }: { code: CodeLayer }) {
             </span>
             <span className="truncate font-mono text-xs text-[#f0cf7a]">{code.filename}</span>
           </div>
-          <button onClick={copy} className="rounded-full border border-[#c8913e]/60 px-3 py-1 font-mono text-xs text-[#f6ebd3] active:scale-95">
-            {copied ? '✓ Copiado' : '⧉ Copiar'}
+          <button onClick={copy} className="inline-flex items-center gap-1 rounded-full border border-[#c8913e]/60 px-3 py-1 font-mono text-xs text-[#f6ebd3] active:scale-95">
+            <Icon name={copied ? 'check' : 'copiar'} size={14} /> {copied ? 'Copiado' : 'Copiar'}
           </button>
         </div>
         <pre className="no-scrollbar overflow-x-auto p-3 text-[12.5px] leading-[1.6]">

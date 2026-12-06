@@ -91,7 +91,7 @@ export function SequenceGame({ config, book, onFinish }: GameProps<Cfg>) {
                 className="rounded-full border-2 px-3 py-2 text-left text-sm font-semibold transition active:scale-95 disabled:opacity-30"
                 style={{ borderColor: book.theme.primary, background: 'var(--card-bg)' }}
               >
-                🔩 {item}
+                {item}
               </button>
             )
           })}

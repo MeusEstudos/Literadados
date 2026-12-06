@@ -3,6 +3,7 @@ import { analise } from './analise'
 import { ciencia } from './ciencia'
 import { engenharia } from './engenharia'
 
+/** Ordem da trilogia na estante. */
 export const books: Book[] = [engenharia, ciencia, analise]
 
 export const getBook = (id: string): Book | undefined => books.find((b) => b.id === id)

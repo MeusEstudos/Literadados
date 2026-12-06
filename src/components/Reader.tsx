@@ -9,6 +9,8 @@ import { PageFlip, requestFlip } from './PageFlip'
 import { CoverPage, EndPage, GamePage, PageShell, StoryPage, TocPage } from './Pages'
 import { BookIcon, Flourish, Ribbon } from './Ornaments'
 import { BottomSheet } from './BottomSheet'
+import { Icon } from './Icon'
+import { Footer } from './Footer'
 
 export function Reader({ book, initialPage }: { book: Book; initialPage?: number }) {
   const pages = pagesByBook[book.id]
@@ -101,7 +103,7 @@ export function Reader({ book, initialPage }: { book: Book; initialPage?: number
       {/* topo */}
       <header className="safe-top flex items-center gap-2 px-3 pb-1">
         <button className="btn btn-ghost !min-h-10 !px-3 text-sm" onClick={() => navigate({ name: 'shelf' })} aria-label="Voltar à estante">
-          ← Estante
+          <Icon name="voltar" size={16} /> Estante
         </button>
         <div className="min-w-0 flex-1 text-center">
           <div className="truncate font-display text-sm font-bold leading-tight">{book.classic}</div>
@@ -116,8 +118,8 @@ export function Reader({ book, initialPage }: { book: Book; initialPage?: number
       <main className="relative min-h-0 flex-1 px-2 pb-1 sm:px-4">
         <div className="leather mx-auto flex h-full max-w-[1100px] gap-0 rounded-2xl p-2 sm:p-3">
           {/* página esquerda (telas largas): ilustração e contexto do capítulo */}
-          <aside className="paper relative hidden w-1/2 overflow-hidden rounded-l-[10px] rounded-r-sm lg:block">
-            <div className="flex h-full flex-col p-6">
+          <aside className="paper relative hidden w-1/2 overflow-y-auto rounded-l-[10px] rounded-r-sm lg:block">
+            <div className="flex min-h-full flex-col p-6">
               <Ribbon color={book.theme.ribbon}>
                 {book.area}: {book.role}
               </Ribbon>
@@ -159,13 +161,13 @@ export function Reader({ book, initialPage }: { book: Book; initialPage?: number
       {/* barra do polegar */}
       <nav className="safe-bottom mx-auto flex w-full max-w-[1100px] items-center gap-2 px-3 pt-1" aria-label="Navegação do livro">
         <button className="btn btn-ghost !min-h-12 !w-12 !px-0 text-lg" onClick={() => requestFlip(-1)} disabled={!index} aria-label="Página anterior">
-          ◀
+          <Icon name="anterior" size={22} />
         </button>
         <button className="btn btn-ghost flex-1 !min-h-12 text-sm" onClick={() => setMenu(true)}>
-          ☰ {index !== null ? `${index + 1} / ${pages.length}` : '…'}
+          <Icon name="menu" size={18} /> {index !== null ? `${index + 1} / ${pages.length}` : '…'}
         </button>
         <button className="btn btn-ghost !min-h-12 !px-3 text-sm" onClick={() => navigate({ name: 'diary' })} aria-label="Diário de Bordo">
-          📜
+          <Icon name="pergaminho" size={20} />
         </button>
         <button
           className="btn btn-primary !min-h-12 !w-12 !px-0 text-lg"
@@ -173,7 +175,7 @@ export function Reader({ book, initialPage }: { book: Book; initialPage?: number
           disabled={index === null || index >= pages.length - 1}
           aria-label="Próxima página"
         >
-          ▶
+          <Icon name="proxima" size={22} />
         </button>
       </nav>
 
@@ -194,7 +196,7 @@ export function Reader({ book, initialPage }: { book: Book; initialPage?: number
                   >
                     <span className="w-6 text-right font-mono text-xs ink-muted">{i + 1}</span>
                     <span className="flex-1">{p.title}</span>
-                    {visited.has(p.id) && <span aria-label="visitada">✓</span>}
+                    {visited.has(p.id) && <Icon name="check" size={15} title="visitada" />}
                   </button>
                 </li>
               ))}
@@ -205,7 +207,7 @@ export function Reader({ book, initialPage }: { book: Book; initialPage?: number
             <div className="grid grid-cols-3 gap-2">
               {(['dia', 'sepia', 'noite'] as const).map((t) => (
                 <button key={t} className={`btn ${prefs.theme === t ? 'btn-primary' : 'btn-ghost'} text-sm`} onClick={() => savePrefs({ theme: t })}>
-                  {t === 'dia' ? '☀️ Dia' : t === 'sepia' ? '📜 Sépia' : '🌙 Noite'}
+                  <Icon name={t === 'dia' ? 'sol' : t === 'sepia' ? 'sepia' : 'lua'} size={16} /> {t === 'dia' ? 'Dia' : t === 'sepia' ? 'Sépia' : 'Noite'}
                 </button>
               ))}
             </div>
@@ -220,16 +222,17 @@ export function Reader({ book, initialPage }: { book: Book; initialPage?: number
             </div>
             <div className="mt-3 grid grid-cols-2 gap-2">
               <button className="btn btn-ghost text-sm" onClick={() => savePrefs({ sound: !prefs.sound })}>
-                {prefs.sound ? '🔊 Som ligado' : '🔇 Som desligado'}
+                <Icon name={prefs.sound ? 'somLigado' : 'somDesligado'} size={16} /> {prefs.sound ? 'Som ligado' : 'Som desligado'}
               </button>
               <button className="btn btn-ghost text-sm" onClick={() => savePrefs({ haptics: !prefs.haptics })}>
-                {prefs.haptics ? '📳 Vibração ligada' : '📴 Vibração desligada'}
+                <Icon name={prefs.haptics ? 'vibrar' : 'semVibrar'} size={16} /> {prefs.haptics ? 'Vibração ligada' : 'Vibração desligada'}
               </button>
             </div>
           </div>
           <button className="btn btn-primary w-full" onClick={() => navigate({ name: 'diary' })}>
-            📜 Diário de Bordo (relatório de aprendizado)
+            <Icon name="pergaminho" size={18} /> Diário de Bordo (relatório de aprendizado)
           </button>
+          <Footer className="!px-0" />
         </div>
       </BottomSheet>
     </div>

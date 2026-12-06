@@ -24,7 +24,7 @@ export function SortGame({ config, book, onFinish }: GameProps<Cfg>) {
       vibrate(10)
       const next = { ...placed, [item.label]: bucketId }
       setPlaced(next)
-      setFeedback({ ok: true, text: `✓ ${item.why}` })
+      setFeedback({ ok: true, text: `Certo! ${item.why}` })
       const rest = items.filter((i) => !next[i.label])
       setSelected(rest[0]?.label ?? null)
       if (!rest.length) {
@@ -38,7 +38,7 @@ export function SortGame({ config, book, onFinish }: GameProps<Cfg>) {
       errorSound()
       vibrate(60)
       setMistakes((m) => m + 1)
-      setFeedback({ ok: false, text: `✗ Não é bem aí. Pense de novo: “${item.label}”.` })
+      setFeedback({ ok: false, text: `Não é bem aí. Pense de novo: “${item.label}”.` })
     }
   }
 
@@ -96,8 +96,7 @@ export function SortGame({ config, book, onFinish }: GameProps<Cfg>) {
                 color: '#fff8e6',
               }}
             >
-              <span className="text-center text-xl" aria-hidden="true">{b.icon}</span>
-              <span className="hyphens-auto break-words text-center font-display text-[0.8rem] font-bold leading-tight" lang="pt-BR">{b.label}</span>
+                            <span className="hyphens-auto break-words text-center font-display text-[0.8rem] font-bold leading-tight" lang="pt-BR">{b.label}</span>
               <span className="mt-1 space-y-1">
                 {inside.map((i) => (
                   <span key={i.label} className="pop block rounded-md bg-[#fff8e6]/90 px-1.5 py-1 text-[10.5px] leading-tight text-[#2b2a3a]">

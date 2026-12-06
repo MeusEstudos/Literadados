@@ -12,6 +12,8 @@ import { requestFlip } from './PageFlip'
 import { books } from '../data/books'
 import { navigate } from '../lib/router'
 import { ChapterArt } from './ChapterArt'
+import { Icon, type IconName } from './Icon'
+import { Footer } from './Footer'
 
 /** Moldura de uma página de pergaminho com rolagem interna. */
 export function PageShell({
@@ -67,7 +69,7 @@ function ArtBanner({
   art?: React.ReactNode
 }) {
   return (
-    <div className={`relative -mx-1 overflow-hidden rounded-xl gold-rule ${tall ? 'aspect-[4/3]' : 'aspect-[16/8]'}`}>
+    <div className={`relative -mx-1 overflow-hidden rounded-xl gold-rule max-h-[42dvh] ${tall ? 'aspect-[4/3]' : 'aspect-[16/8]'}`}>
       {art ?? <img src={book.cover} alt="" className="h-full w-full object-cover" draggable={false} />}
       <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, transparent 45%, ${book.theme.deep}dd)` }} />
       {children}
@@ -109,9 +111,10 @@ export function CoverPage({ book }: { book: Book }) {
       </p>
       <blockquote className="mt-4 text-sm italic ink-muted">{book.quote}</blockquote>
       <button className="btn btn-primary mt-6 w-full" onClick={() => requestFlip(1)}>
-        Abrir o livro →
+        Abrir o livro <Icon name="avancar" size={18} />
       </button>
       <p className="mt-2 text-xs ink-muted">Deslize o dedo para virar as páginas</p>
+      <Footer className="!pb-0" />
     </div>
   )
 }
@@ -153,8 +156,8 @@ export function TocPage({
                   <span className="block text-sm ink-muted">{c.topic}</span>
                 </span>
                 <span className="flex flex-col items-end gap-0.5 text-xs">
-                  <span title="Lido">{read ? '📖' : '·'}</span>
-                  <span title="Desafio vencido">{won ? '🏆' : ''}</span>
+                  <span title="Lido" className="ink-muted">{read ? <Icon name="livro" size={15} title="Lido" /> : '·'}</span>
+                  <span title="Desafio vencido" style={{ color: book.theme.primary }}>{won ? <Icon name="trofeu" size={15} title="Desafio vencido" /> : ''}</span>
                 </span>
               </button>
             </li>
@@ -169,11 +172,11 @@ type Layer = 'code' | 'system' | 'refs' | 'notes' | null
 
 export function StoryPage({ book, chapter, isStatic }: { book: Book; chapter: Chapter; isStatic: boolean }) {
   const [layer, setLayer] = useState<Layer>(null)
-  const layers: { id: Exclude<Layer, null>; icon: string; label: string }[] = [
-    { id: 'code', icon: '💻', label: 'Ver Código' },
-    { id: 'system', icon: '🗺️', label: 'Exemplo de Sistema' },
-    { id: 'refs', icon: '📚', label: 'Referências' },
-    { id: 'notes', icon: '✒️', label: 'Anotações' },
+  const layers: { id: Exclude<Layer, null>; icon: IconName; label: string }[] = [
+    { id: 'code', icon: 'codigo', label: 'Ver Código' },
+    { id: 'system', icon: 'mapa', label: 'Exemplo de Sistema' },
+    { id: 'refs', icon: 'referencias', label: 'Referências' },
+    { id: 'notes', icon: 'pena', label: 'Anotações' },
   ]
   const titles: Record<Exclude<Layer, null>, string> = {
     code: `Por trás do código · ${chapter.code.filename}`,
@@ -222,12 +225,12 @@ export function StoryPage({ book, chapter, isStatic }: { book: Book; chapter: Ch
       <div className="mt-2 grid grid-cols-2 gap-2">
         {layers.map((l) => (
           <button key={l.id} className="btn btn-ghost !rounded-2xl !py-3 text-sm" onClick={() => !isStatic && setLayer(l.id)}>
-            <span aria-hidden="true">{l.icon}</span> {l.label}
+            <Icon name={l.icon} size={18} /> {l.label}
           </button>
         ))}
       </div>
       <button className="btn btn-primary mt-3 w-full" onClick={() => requestFlip(1)}>
-        🎲 Ir para o desafio →
+        <Icon name="dado" size={18} /> Ir para o desafio
       </button>
 
       {!isStatic && (
@@ -261,13 +264,13 @@ export function GamePage({
       <h2 className="mt-3 text-center font-display text-2xl font-extrabold leading-tight">{chapter.game.title}</h2>
       {game?.completed && (
         <p className="mt-1 text-center text-sm font-semibold" style={{ color: book.theme.primary }}>
-          🏆 Vencido · melhor pontuação {Math.round(game.bestScore)}
+          <Icon name="trofeu" size={15} className="-mt-0.5 mr-1" />Vencido · melhor pontuação {Math.round(game.bestScore)}
         </p>
       )}
       <p className="mt-2 text-center text-[0.95rem] leading-snug ink-muted">{chapter.game.prompt}</p>
       <div className="mt-4">
         {isStatic ? (
-          <div className="card p-6 text-center text-sm ink-muted">🎲 {chapter.game.title}</div>
+          <div className="card p-6 text-center text-sm ink-muted">{chapter.game.title}</div>
         ) : (
           <GameRenderer config={chapter.game} book={book} onFinish={onFinish} />
         )}
@@ -295,17 +298,18 @@ export function EndPage({ book, games }: { book: Book; games: GameRow[] }) {
       <blockquote className="mt-3 text-sm italic ink-muted">{book.quote}</blockquote>
       <div className="mt-5 grid w-full gap-2">
         <button className="btn btn-primary" onClick={() => navigate({ name: 'diary' })}>
-          📜 Abrir o Diário de Bordo
+          <Icon name="pergaminho" size={18} /> Abrir o Diário de Bordo
         </button>
         {next && (
           <button className="btn btn-ghost" onClick={() => navigate({ name: 'book', bookId: next.id })}>
-            Seguir para {next.classic} →
+            Seguir para {next.classic} <Icon name="avancar" size={16} />
           </button>
         )}
         <button className="btn btn-ghost" onClick={() => navigate({ name: 'shelf' })}>
           Voltar à estante
         </button>
       </div>
+      <Footer className="mt-2" />
     </div>
   )
 }

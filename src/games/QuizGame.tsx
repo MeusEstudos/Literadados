@@ -3,6 +3,7 @@ import type { QuizGame as Cfg } from '../types'
 import { errorSound, successSound, tapSound, vibrate } from '../lib/feedback'
 import { ResultBanner, type GameProps } from './common'
 
+/** Perguntas de múltipla escolha com explicação após cada resposta. */
 export function QuizGame({ config, book, onFinish }: GameProps<Cfg>) {
   const [idx, setIdx] = useState(0)
   const [choice, setChoice] = useState<number | null>(null)
@@ -93,7 +94,7 @@ export function QuizGame({ config, book, onFinish }: GameProps<Cfg>) {
         </div>
       )}
       <button className="btn btn-primary mt-3 w-full" disabled={choice === null} onClick={next}>
-        {idx + 1 < config.questions.length ? 'Próxima porta →' : 'Ver resultado'}
+        {idx + 1 < config.questions.length ? 'Próxima porta' : 'Ver resultado'}
       </button>
     </div>
   )

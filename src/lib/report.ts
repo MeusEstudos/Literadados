@@ -129,7 +129,7 @@ export function buildReport(progress: ProgressRow[], games: GameRow[], readerNam
 export function reportToMarkdown(r: Report): string {
   const who = r.readerName ? ` de ${r.readerName}` : ''
   const lines: string[] = [
-    `# 📜 Diário de Bordo${who} — Literadados`,
+    `# Diário de Bordo${who} — Literadados`,
     '',
     `_Gerado em ${r.generatedAt.toLocaleString('pt-BR')}_`,
     '',
@@ -148,10 +148,10 @@ export function reportToMarkdown(r: Report): string {
     '',
     '## Conceitos técnicos dominados',
     '',
-    ...(r.mastered.length ? r.mastered.map((c) => `- ✅ ${c}`) : ['- Ainda nenhum: vença os desafios dos capítulos para dominar os conceitos.']),
+    ...(r.mastered.length ? r.mastered.map((c) => `- [x] ${c}`) : ['- Ainda nenhum: vença os desafios dos capítulos para dominar os conceitos.']),
     '',
   ]
-  if (r.inProgress.length) lines.push('## Conceitos em consolidação', '', ...r.inProgress.map((c) => `- ⏳ ${c}`), '')
+  if (r.inProgress.length) lines.push('## Conceitos em consolidação', '', ...r.inProgress.map((c) => `- [ ] ${c}`), '')
   lines.push(
     '## Metáforas aprendidas',
     '',
@@ -199,7 +199,7 @@ export async function reportToPng(r: Report): Promise<Blob> {
   add('700 34px "Playfair Display", serif', '#5b3a1e', `Leitura total ${r.overallPct}% · Desafios ${r.gamesWon}/${r.gamesTotal}`, 26)
   for (const b of r.books) add('600 27px Lora, serif', b.book.theme.primary, `${b.book.classic}: ${b.readPct}% lido · ${b.gamesWon}/${b.gamesTotal} desafios`, 8)
   add('700 32px "Playfair Display", serif', '#5b3a1e', 'Conceitos dominados', 10)
-  ;(r.mastered.length ? r.mastered.slice(0, 14) : ['Vença desafios para dominar conceitos.']).forEach((c) => add('25px Lora, serif', '#2b2a3a', `✓ ${c}`, 4, 10))
+  ;(r.mastered.length ? r.mastered.slice(0, 14) : ['Vença desafios para dominar conceitos.']).forEach((c) => add('25px Lora, serif', '#2b2a3a', `• ${c}`, 4, 10))
   add('700 32px "Playfair Display", serif', '#5b3a1e', 'Próximos passos', 10)
   r.recommendations.slice(0, 4).forEach((c, i) => add('25px Lora, serif', '#2b2a3a', `${i + 1}. ${c}`, 6, 10))
 

@@ -38,9 +38,13 @@ export function BayesGame({ config, book, onFinish }: GameProps<Cfg>) {
         <div className="font-display text-5xl font-extrabold" style={{ color: book.theme.primary }}>
           {guess}%
         </div>
-        <div className="mx-auto mt-1 text-4xl transition-opacity" style={{ opacity: 0.25 + (guess / 100) * 0.75 }} aria-hidden="true">
-          😸
-        </div>
+        <svg viewBox="0 0 100 50" className="mx-auto mt-1 h-12 w-24 transition-opacity" style={{ opacity: 0.2 + (guess / 100) * 0.8 }} aria-hidden="true">
+          <ellipse cx="30" cy="14" rx="9" ry="7" fill="#f5c542" stroke="#3a2412" strokeWidth="2" />
+          <ellipse cx="70" cy="14" rx="9" ry="7" fill="#f5c542" stroke="#3a2412" strokeWidth="2" />
+          <ellipse cx="30" cy="14" rx="2.5" ry="6" fill="#3a2412" />
+          <ellipse cx="70" cy="14" rx="2.5" ry="6" fill="#3a2412" />
+          <path d="M12 28 Q50 60 88 28 Q50 42 12 28Z" fill="#fff" stroke="#3a2412" strokeWidth="2.5" strokeLinejoin="round" />
+        </svg>
         <input
           type="range"
           min={0}
@@ -68,13 +72,11 @@ export function BayesGame({ config, book, onFinish }: GameProps<Cfg>) {
           <p className="font-display font-bold">Árvore de frequências (em {N} árvores)</p>
           <div className="mt-2 grid grid-cols-2 gap-2 text-center">
             <div className="rounded-lg p-2" style={{ background: `${book.theme.accent}55` }}>
-              <div className="text-xl">😼</div>
-              <div className="font-bold">{withCat.toFixed(0)} com o Gato</div>
+                            <div className="font-bold">{withCat.toFixed(0)} com o Gato</div>
               <div>{truePos.toFixed(1)} sorrisos verdadeiros</div>
             </div>
             <div className="rounded-lg bg-black/5 p-2">
-              <div className="text-xl">🌳</div>
-              <div className="font-bold">{(N - withCat).toFixed(0)} vazias</div>
+                            <div className="font-bold">{(N - withCat).toFixed(0)} vazias</div>
               <div>{falsePos.toFixed(1)} falsos sorrisos</div>
             </div>
           </div>

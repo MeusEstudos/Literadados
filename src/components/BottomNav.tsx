@@ -1,10 +1,12 @@
 import { navigate } from '../lib/router'
+import { Icon, type IconName } from './Icon'
 
+/** Navegação inferior fixa (zona do polegar): Estante, Diário e Ajustes. */
 export function BottomNav({ active }: { active: 'shelf' | 'diary' | 'settings' }) {
   const items = [
-    { id: 'shelf', icon: '📚', label: 'Estante' },
-    { id: 'diary', icon: '📜', label: 'Diário' },
-    { id: 'settings', icon: '⚙️', label: 'Ajustes' },
+    { id: 'shelf', icon: 'estante' as IconName, label: 'Estante' },
+    { id: 'diary', icon: 'pergaminho' as IconName, label: 'Diário' },
+    { id: 'settings', icon: 'ajustes' as IconName, label: 'Ajustes' },
   ] as const
   return (
     <nav className="no-print fixed inset-x-0 bottom-0 z-30 border-t-2 border-[#c8913e] safe-bottom leather !rounded-none" aria-label="Navegação principal">
@@ -17,7 +19,7 @@ export function BottomNav({ active }: { active: 'shelf' | 'diary' | 'settings' }
             style={{ color: active === it.id ? '#f0cf7a' : '#f6ebd3', opacity: active === it.id ? 1 : 0.8 }}
             aria-current={active === it.id ? 'page' : undefined}
           >
-            <span className="text-xl leading-none">{it.icon}</span>
+            <Icon name={it.icon} size={22} />
             {it.label}
           </button>
         ))}

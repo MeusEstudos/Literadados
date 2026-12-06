@@ -138,7 +138,7 @@ export function PageFlip({
     } else animate(turn.dir, turn.p, 0)
   }
 
-  // ---------- render ----------
+  // ---------- renderização ----------
   const baseIndex = turn ? (turn.dir === 1 ? index + 1 : index) : index
   const leafIndex = turn ? (turn.dir === 1 ? index : index - 1) : -1
   const angle = turn ? (turn.dir === 1 ? -180 * turn.p : -180 * (1 - turn.p)) : 0

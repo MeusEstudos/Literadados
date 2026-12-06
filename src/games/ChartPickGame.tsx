@@ -12,6 +12,7 @@ const LABEL: Record<ChartKind, string> = {
   'mapa-calor': 'Mapa de calor',
 }
 
+/** Miniatura de gráfico (barras, linha, pizza etc.) usada como opção no jogo. */
 export function MiniChart({ kind, color }: { kind: ChartKind; color: string }) {
   return (
     <svg viewBox="0 0 60 40" className="h-14 w-full" aria-hidden="true">
@@ -47,6 +48,7 @@ export function MiniChart({ kind, color }: { kind: ChartKind; color: string }) {
   )
 }
 
+/** Escolher o tipo de gráfico mais adequado para cada pergunta de negócio. */
 export function ChartPickGame({ config, book, onFinish }: GameProps<Cfg>) {
   const [idx, setIdx] = useState(0)
   const [choice, setChoice] = useState<ChartKind | null>(null)
@@ -128,7 +130,7 @@ export function ChartPickGame({ config, book, onFinish }: GameProps<Cfg>) {
       </div>
       {choice && <p className="pop card mt-3 p-3 text-[0.95rem]">{q.why}</p>}
       <button className="btn btn-primary mt-3 w-full" disabled={!choice} onClick={next}>
-        {idx + 1 < config.questions.length ? 'Próximo desenho →' : 'Ver resultado'}
+        {idx + 1 < config.questions.length ? 'Próximo desenho' : 'Ver resultado'}
       </button>
     </div>
   )

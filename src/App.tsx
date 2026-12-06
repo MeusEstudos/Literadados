@@ -13,6 +13,7 @@ interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>
 }
 
+/** Raiz do app: escolhe a tela pela rota (hash), aplica o tema e avisa quando o modo offline está pronto. */
 export default function App() {
   const route = useRoute()
   const prefs = usePrefs()
@@ -33,7 +34,7 @@ export default function App() {
       setInstallEvt(e as BeforeInstallPromptEvent)
     }
     const onReady = () => {
-      setToast('Pronto para ler offline! 📚')
+      setToast('Pronto para ler offline!')
       setTimeout(() => setToast(''), 3500)
     }
     window.addEventListener('beforeinstallprompt', onPrompt)
@@ -76,7 +77,7 @@ export default function App() {
     <>
       {view}
       {toast && (
-        <div className="pop fixed bottom-24 left-1/2 z-[60] whitespace-nowrap -translate-x-1/2 rounded-full bg-[#3a2412] px-4 py-2 font-display text-sm font-bold text-[#f6ebd3] shadow-lg" role="status">
+        <div className="pop pointer-events-none fixed left-1/2 top-[max(0.75rem,env(safe-area-inset-top))] z-[60] max-w-[calc(100vw-2rem)] -translate-x-1/2 whitespace-nowrap text-center rounded-full bg-[#3a2412] px-4 py-1.5 font-display text-xs font-bold text-[#f6ebd3] sm:text-sm shadow-lg" role="status">
           {toast}
         </div>
       )}

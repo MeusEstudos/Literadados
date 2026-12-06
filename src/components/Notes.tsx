@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../db'
 import type { BookId } from '../types'
 import { DataInfo } from './DataInfo'
+import { Icon } from './Icon'
 
 /** Anotações do leitor por capítulo, salvas offline no IndexedDB. */
 export function Notes({ bookId, chapterId }: { bookId: BookId; chapterId: string }) {
@@ -26,7 +27,7 @@ export function Notes({ bookId, chapterId }: { bookId: BookId; chapterId: string
         className="card w-full resize-none p-3 font-serif text-[0.98rem] outline-none focus:ring-2 focus:ring-[#c8913e]"
       />
       <button className="btn btn-primary w-full" onClick={add} disabled={!text.trim()}>
-        ✒️ Guardar anotação
+        <Icon name="pena" size={18} /> Guardar anotação
       </button>
       <DataInfo compact />
       {notes.length === 0 && <p className="text-center text-sm ink-muted">Nenhuma anotação ainda neste capítulo.</p>}

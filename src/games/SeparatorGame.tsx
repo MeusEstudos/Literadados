@@ -3,6 +3,7 @@ import type { SeparatorGame as Cfg } from '../types'
 import { gaussian, mulberry32 } from '../lib/math'
 import { successSound, vibrate } from '../lib/feedback'
 import { ResultBanner, type GameProps } from './common'
+import { Suit } from '../components/Icon'
 
 type P = { x: number; y: number; c: 0 | 1 }
 
@@ -79,9 +80,7 @@ export function SeparatorGame({ config, book, onFinish }: GameProps<Cfg>) {
           return (
             <g key={i}>
               {wrong && <circle cx={p.x} cy={p.y} r="3.6" fill="none" stroke="#c0392b" strokeWidth="0.6" />}
-              <text x={p.x} y={p.y + 1.6} fontSize="4.6" textAnchor="middle" fill={p.c === 0 ? '#c0392b' : '#24233a'}>
-                {p.c === 0 ? '♥' : '♠'}
-              </text>
+              <Suit suit={p.c === 0 ? 'copas' : 'espadas'} size={4.6} x={p.x} y={p.y} />
             </g>
           )
         })}
@@ -99,17 +98,15 @@ export function SeparatorGame({ config, book, onFinish }: GameProps<Cfg>) {
             >
               <circle cx={h.x} cy={h.y} r="7" fill="transparent" />
               <circle cx={h.x} cy={h.y} r="3.4" fill={book.theme.primary} stroke="#f0cf7a" strokeWidth="0.9" />
-              <text x={h.x} y={h.y - 4.6} fontSize="4.5" textAnchor="middle">
-                🚩
-              </text>
+              <path d={`M${h.x} ${h.y - 3} V${h.y - 10} H${h.x + 5} L${h.x + 3.6} ${h.y - 8.2} L${h.x + 5} ${h.y - 6.4} H${h.x}`} fill="#c0392b" stroke="#3a2412" strokeWidth="0.5" />
             </g>
           )
         })}
       </svg>
-      <p className="mt-2 text-xs ink-muted">♥ copas · ♠ espadas · círculos vermelhos = classificados errado</p>
+      <p className="mt-2 flex flex-wrap items-center gap-1 text-xs ink-muted"><Suit suit="copas" size={12} /> copas · <Suit suit="espadas" size={12} /> espadas · círculos vermelhos: classificados errado</p>
       {!done && (
         <button className="btn btn-primary mt-3 w-full" disabled={acc < config.target} onClick={finish}>
-          {acc < config.target ? `Chegue a ${config.target * 100}% para proferir o veredicto` : '⚖️ Proferir o veredicto'}
+          {acc < config.target ? `Chegue a ${config.target * 100}% para proferir o veredicto` : 'Proferir o veredicto'}
         </button>
       )}
       {done && <ResultBanner book={book} success score={acc * 100} message={config.success} onRetry={() => setDone(false)} />}

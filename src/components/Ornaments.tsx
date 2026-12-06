@@ -69,14 +69,14 @@ export function Ribbon({
   small?: boolean
 }) {
   return (
-    <div className={`relative isolate mx-auto w-fit max-w-full ${small ? 'px-7 py-1' : 'px-8 py-1.5'} ${className}`}>
+    <div className={`relative isolate mx-auto w-fit max-w-full ${small ? 'px-6 py-1.5 sm:px-7' : 'px-6 py-2 sm:px-8'} ${className}`}>
       <svg className="absolute inset-0 -z-10 h-full w-full overflow-visible" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M14 8 L0 6 L7 21 L0 36 L20 34 Z" fill="#b07a43" stroke="#5b3a1e" strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
-        <path d="M186 8 L200 6 L193 21 L200 36 L180 34 Z" fill="#b07a43" stroke="#5b3a1e" strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
-        <path d="M12 3 Q100 -1 188 3 L188 33 Q100 29 12 33 Z" fill={color} stroke="#5b3a1e" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
+        <path d="M14 7 L0 5 L7 21 L0 37 L20 36 Z" fill="#b07a43" stroke="#5b3a1e" strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
+        <path d="M186 7 L200 5 L193 21 L200 37 L180 36 Z" fill="#b07a43" stroke="#5b3a1e" strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
+        <path d="M12 2 Q100 -1 188 2 L188 37 Q100 34 12 37 Z" fill={color} stroke="#5b3a1e" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
         <path d="M16 6 Q100 2 184 6" fill="none" stroke="#fff" strokeOpacity=".45" strokeWidth="1" vectorEffect="non-scaling-stroke" />
       </svg>
-      <div className={`text-center font-display font-bold leading-tight text-[#2b2a3a] ${small ? 'text-[0.8rem]' : 'text-[0.86rem] sm:text-[0.98rem]'}`}>
+      <div className={`text-center font-display font-bold leading-tight text-[#2b2a3a] [overflow-wrap:anywhere] [text-wrap:balance] ${small ? 'text-[0.8rem]' : 'text-[0.86rem] sm:text-[0.98rem]'}`}>
         {children}
       </div>
     </div>

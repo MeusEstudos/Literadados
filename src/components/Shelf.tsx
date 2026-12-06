@@ -3,6 +3,8 @@ import { useAllGames, useAllProgress } from '../lib/hooks'
 import { navigate } from '../lib/router'
 import { BookIcon, Corners, Flourish, Ribbon } from './Ornaments'
 import { BottomNav } from './BottomNav'
+import { Icon, type IconName } from './Icon'
+import { Footer } from './Footer'
 
 /** Estante: o livro aberto com os três pilares, como na imagem de referência. */
 export function Shelf({ installPrompt, onInstall }: { installPrompt: boolean; onInstall: () => void }) {
@@ -25,7 +27,7 @@ export function Shelf({ installPrompt, onInstall }: { installPrompt: boolean; on
           className="card mx-auto mt-4 flex max-w-xl items-start gap-3 p-3 text-left"
           aria-label="Onde seus dados ficam salvos: saiba mais em Ajustes"
         >
-          <span className="text-2xl leading-none" aria-hidden="true">🔒</span>
+          <Icon name="cadeado" size={26} className="mt-0.5 text-[#8a5a2b]" />
           <span className="text-[0.88rem] leading-snug">
             <strong className="font-display">Onde ficam seus dados:</strong> progresso, desafios, anotações e preferências ficam salvos{' '}
             <strong>só neste aparelho</strong>, no banco IndexedDB “literadados” do navegador. Nada é enviado para servidores. Limpar os dados do
@@ -76,7 +78,7 @@ export function Shelf({ installPrompt, onInstall }: { installPrompt: boolean; on
                     <div className="flex justify-between text-xs ink-muted">
                       <span>{pct}% lido</span>
                       <span>
-                        🏆 {won}/{book.chapters.length}
+                        <Icon name="trofeu" size={13} className="-mt-0.5" /> {won}/{book.chapters.length} desafios
                       </span>
                     </div>
                     <div className="mt-1 h-2 overflow-hidden rounded-full bg-black/10">
@@ -87,7 +89,7 @@ export function Shelf({ installPrompt, onInstall }: { installPrompt: boolean; on
                       style={{ ['--book-primary' as string]: book.theme.primary, ['--book-deep' as string]: book.theme.deep }}
                       onClick={() => navigate({ name: 'book', bookId: book.id })}
                     >
-                      {pct > 0 ? `Continuar a leitura` : 'Abrir o livro'} →
+                      {pct > 0 ? `Continuar a leitura` : 'Abrir o livro'} <Icon name="avancar" size={18} />
                     </button>
                   </div>
                 </article>
@@ -95,7 +97,7 @@ export function Shelf({ installPrompt, onInstall }: { installPrompt: boolean; on
             })}
           </div>
         </div>
-        <p className="mt-2 text-center text-xs ink-muted lg:hidden">← deslize para ver os três livros →</p>
+        <p className="mt-2 text-center text-xs ink-muted lg:hidden">Deslize para o lado para ver os três livros</p>
       </div>
 
       <section className="mx-auto mt-6 max-w-3xl px-4">
@@ -110,12 +112,12 @@ export function Shelf({ installPrompt, onInstall }: { installPrompt: boolean; on
         </div>
         <div className="mt-4 grid gap-2 sm:grid-cols-3">
           {[
-            ['📖', 'Leia', 'Capítulos curtos com metáforas dos clássicos.'],
-            ['💻', 'Programe', 'Código real em Python, SQL, PySpark e DAX.'],
-            ['🎲', 'Jogue', '15 desafios para fixar cada conceito.'],
+            ['livro', 'Leia', 'Capítulos curtos com metáforas dos clássicos.'],
+            ['codigo', 'Programe', 'Código real em Python, SQL, PySpark e DAX.'],
+            ['dado', 'Jogue', '15 desafios para fixar cada conceito.'],
           ].map(([i, t, d]) => (
             <div key={t} className="card p-3 text-center">
-              <div className="text-2xl">{i}</div>
+              <Icon name={i as IconName} size={28} className="text-[#8a5a2b]" />
               <div className="font-display font-bold">{t}</div>
               <div className="text-sm ink-muted">{d}</div>
             </div>
@@ -123,11 +125,12 @@ export function Shelf({ installPrompt, onInstall }: { installPrompt: boolean; on
         </div>
         {installPrompt && (
           <button className="btn btn-primary mt-4 w-full" onClick={onInstall}>
-            📲 Instalar o Literadados no celular
+            <Icon name="celular" size={18} /> Instalar o Literadados no celular
           </button>
         )}
         <p className="mt-4 text-center text-xs ink-muted">Funciona offline · dados salvos só neste aparelho (IndexedDB do navegador)</p>
       </section>
+      <Footer className="mt-4" />
       <BottomNav active="shelf" />
     </div>
   )

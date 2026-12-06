@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Book, SystemLayer } from '../types'
 import { tapSound, vibrate } from '../lib/feedback'
+import { Icon } from './Icon'
 
 /** Diagrama interativo de arquitetura: toque nos nós e simule o fluxo de dados. */
 export function SystemDiagram({ system, book }: { system: SystemLayer; book: Book }) {
@@ -102,7 +103,6 @@ export function SystemDiagram({ system, book }: { system: SystemLayer; book: Boo
               }}
               aria-pressed={isSel}
             >
-              <span className="text-lg leading-none" aria-hidden="true">{n.icon}</span>
               <span className="text-[10px] font-bold leading-tight text-[#2b2a3a] sm:text-xs">{n.label}</span>
             </button>
           )
@@ -110,14 +110,12 @@ export function SystemDiagram({ system, book }: { system: SystemLayer; book: Boo
       </div>
       <div className="flex gap-2">
         <button className="btn btn-primary flex-1 text-sm" onClick={() => setStep(0)} disabled={step >= 0}>
-          ▶ Simular fluxo de dados
+          <Icon name="play" size={16} /> Simular fluxo de dados
         </button>
       </div>
       {sel && (
         <div key={sel.id} className="card pop p-3">
-          <div className="font-display font-bold">
-            {sel.icon} {sel.label}
-          </div>
+          <div className="font-display font-bold">{sel.label}</div>
           <p className="mt-1 text-[0.95rem] leading-relaxed">{sel.detail}</p>
         </div>
       )}

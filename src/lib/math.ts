@@ -31,7 +31,7 @@ export type Pt = { x: number; y: number }
 // ---------- K-Means ----------
 export function kmeans(points: Pt[], k: number, seed = 7, iters = 30) {
   const rand = mulberry32(seed)
-  // k-means++
+  // inicialização k-means++ (centróides iniciais bem espalhados)
   const centers: Pt[] = [points[Math.floor(rand() * points.length)]]
   while (centers.length < k) {
     const d2 = points.map((p) => Math.min(...centers.map((c) => (p.x - c.x) ** 2 + (p.y - c.y) ** 2)))

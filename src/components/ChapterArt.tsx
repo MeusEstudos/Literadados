@@ -1,3 +1,5 @@
+import { Suit } from './Icon'
+
 /**
  * Ilustrações próprias de cada capítulo (SVG, funcionam offline), no traço da imagem de referência:
  * contorno marrom-escuro, cores chapadas com brilhos, atmosfera de cada livro.
@@ -308,11 +310,11 @@ function Cie2() {
   )
 }
 
-function Card({ x, y, suit, r = 0 }: { x: number; y: number; suit: '♥' | '♠'; r?: number }) {
+function Card({ x, y, suit, r = 0 }: { x: number; y: number; suit: 'copas' | 'espadas'; r?: number }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${r})`}>
       <rect x="-16" y="-24" width="32" height="48" rx="4" fill="#fffaf0" {...s2} />
-      <text x="0" y="8" fontSize="22" textAnchor="middle" fill={suit === '♥' ? '#c0392b' : INK}>{suit}</text>
+      <Suit suit={suit} size={22} x={0} y={0} />
     </g>
   )
 }
@@ -324,12 +326,12 @@ function Cie3() {
       {[
         [80, 80, -8], [120, 130, 6], [60, 150, 10], [140, 70, -4],
       ].map(([x, y, r], i) => (
-        <Card key={i} x={x} y={y} suit="♥" r={r} />
+        <Card key={i} x={x} y={y} suit="copas" r={r} />
       ))}
       {[
         [260, 70, 8], [300, 120, -6], [330, 70, 4], [250, 145, -10],
       ].map(([x, y, r], i) => (
-        <Card key={i} x={x} y={y} suit="♠" r={r} />
+        <Card key={i} x={x} y={y} suit="espadas" r={r} />
       ))}
       <g transform="translate(196 38)">
         <path d="M-26 10 L-30 -16 L-14 -2 L0 -22 L14 -2 L30 -16 L26 10Z" fill="#f5c542" {...S} />
@@ -451,7 +453,7 @@ function Ana1() {
       </g>
       <Star x={225} y={30} />
       <Star x={360} y={30} r={6} />
-      <text x="130" y="60" fontSize="11" textAnchor="middle" fontFamily="serif" fontWeight="bold" fill="#f7c97a">KPI 🌹</text>
+      <text x="130" y="60" fontSize="11" textAnchor="middle" fontFamily="serif" fontWeight="bold" fill="#f7c97a">KPI: a rosa</text>
     </Sky>
   )
 }

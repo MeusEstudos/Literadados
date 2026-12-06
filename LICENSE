@@ -1,21 +1,20 @@
-MIT License
+Copyright (c) 2026 Marina Micas Jardim. Todos os direitos reservados.
 
-Copyright (c) 2026 MeusEstudos
+Este software, incluindo o código-fonte, os textos, as ilustrações, os ícones,
+o design e demais materiais deste repositório ("Literadados"), é de propriedade
+exclusiva de Marina Micas Jardim.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Nenhuma licença ou permissão é concedida, expressa ou implicitamente. É proibido
+copiar, modificar, distribuir, publicar, sublicenciar, vender ou criar obras
+derivadas deste material, no todo ou em parte, sem autorização prévia e por
+escrito da titular dos direitos.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+A disponibilização pública do repositório e do aplicativo serve apenas para
+consulta e uso pessoal do aplicativo publicado, e não transfere nenhum direito.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+As obras literárias citadas (Vinte Mil Léguas Submarinas, Alice no País das
+Maravilhas e O Pequeno Príncipe) pertencem a seus respectivos autores e são
+usadas apenas como inspiração. As bibliotecas de terceiros listadas em
+package.json mantêm suas próprias licenças.
+
+Contato: https://www.linkedin.com/in/marinamicas/

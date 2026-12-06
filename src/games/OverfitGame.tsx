@@ -3,6 +3,7 @@ import type { OverfitGame as Cfg } from '../types'
 import { gaussian, mse, mulberry32, polyfit } from '../lib/math'
 import { errorSound, successSound, tapSound, vibrate } from '../lib/feedback'
 import { ResultBanner, type GameProps } from './common'
+import { Icon } from '../components/Icon'
 
 const MAX_DEG = 12
 
@@ -89,8 +90,8 @@ export function OverfitGame({ config, book, onFinish }: GameProps<Cfg>) {
   return (
     <div data-noflip>
       <div className="mb-2 flex items-center justify-between">
-        <span className="chip">⏳ {started ? `${time}s` : `${config.seconds}s`}</span>
-        <span className="chip">👑 {started && !result ? 'A Rainha se aproxima…' : 'Rainha ausente'}</span>
+        <span className="chip"><Icon name="ampulheta" size={13} /> {started ? `${time}s` : `${config.seconds}s`}</span>
+        <span className="chip"><Icon name="coroa" size={13} /> {started && !result ? 'A Rainha se aproxima…' : 'Rainha ausente'}</span>
       </div>
       <svg viewBox="0 0 100 100" className="aspect-[4/3] w-full rounded-2xl gold-rule" preserveAspectRatio="none" style={{ background: '#fbf3e0' }} role="img" aria-label={`Ajuste polinomial de grau ${deg}`}>
         <polyline points={curve} fill="none" stroke={book.theme.primary} strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
@@ -101,7 +102,7 @@ export function OverfitGame({ config, book, onFinish }: GameProps<Cfg>) {
           <circle key={'v' + i} cx={toX(p.x)} cy={toY(p.y)} r="1.4" fill="none" stroke="#c0652f" strokeWidth="0.5" />
         ))}
       </svg>
-      <p className="mt-1 text-xs ink-muted">● treino · ○ validação · linha = modelo</p>
+      <p className="mt-1 text-xs ink-muted">Pontos cheios: treino · pontos vazados: validação · linha: modelo</p>
 
       <div className="mt-3 flex items-center gap-3">
         <span className="w-24 font-display font-bold">Grau {deg}</span>
@@ -145,17 +146,17 @@ export function OverfitGame({ config, book, onFinish }: GameProps<Cfg>) {
               </div>
             ))}
           </div>
-          <p className="mt-1 text-[10px] ink-muted">Barras escuras: treino · coloridas: validação, por grau (1→12)</p>
+          <p className="mt-1 text-[10px] ink-muted">Barras escuras: treino · coloridas: validação, por grau (de 1 a 12)</p>
         </div>
       )}
       {!started && (
         <button className="btn btn-primary mt-3 w-full" onClick={() => setStarted(true)}>
-          ▶ Começar (a Rainha vem aí!)
+          <Icon name="play" size={16} /> Começar (a Rainha vem aí!)
         </button>
       )}
       {started && !result && (
         <button className="btn btn-primary mt-3 w-full" onClick={confirm}>
-          🗝️ Este é o tamanho certo
+          <Icon name="chave" size={16} /> Este é o tamanho certo
         </button>
       )}
       {result && <ResultBanner book={book} success={result.ok} score={result.score} message={result.msg} onRetry={retry} />}

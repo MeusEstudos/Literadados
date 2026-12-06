@@ -2,6 +2,8 @@
   "name": "literadados",
   "private": true,
   "version": "1.0.0",
+  "author": "Marina Micas Jardim (https://www.linkedin.com/in/marinamicas/)",
+  "license": "UNLICENSED",
   "type": "module",
   "scripts": {
     "dev": "vite",

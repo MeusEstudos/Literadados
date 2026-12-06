@@ -10,6 +10,7 @@ import { SeparatorGame } from './SeparatorGame'
 import { SequenceGame } from './SequenceGame'
 import { SortGame } from './SortGame'
 
+/** Escolhe o componente do mini-jogo pelo campo "type" da configuração do capítulo. */
 export function GameRenderer({ config, book, onFinish }: { config: GameConfig; book: Book; onFinish: (score: number, success: boolean) => void }) {
   switch (config.type) {
     case 'sequence':

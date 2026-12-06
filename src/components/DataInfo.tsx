@@ -1,9 +1,12 @@
+import { Icon } from './Icon'
+
 /** Explica onde os dados do leitor ficam salvos (IndexedDB local, sem servidor). */
 export function DataInfo({ compact = false }: { compact?: boolean }) {
   if (compact)
     return (
-      <p className="text-xs leading-snug ink-muted">
-        🔒 Salvo só neste aparelho, no banco IndexedDB “literadados” do navegador. Nada é enviado para servidores.
+      <p className="flex items-start gap-1.5 text-xs leading-snug ink-muted">
+        <Icon name="cadeado" size={14} className="mt-0.5" />
+        <span>Salvo só neste aparelho, no banco IndexedDB “literadados” do navegador. Nada é enviado para servidores.</span>
       </p>
     )
   return (

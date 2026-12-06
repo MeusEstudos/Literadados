@@ -1,5 +1,6 @@
 import type { Book } from '../types'
 import { Corners } from '../components/Ornaments'
+import { Icon } from '../components/Icon'
 
 export interface GameProps<T> {
   config: T
@@ -32,15 +33,13 @@ export function ResultBanner({
       role="status"
     >
       <Corners color="#f0cf7a" />
-      <div className="text-2xl" aria-hidden="true">
-        {success ? '🏆' : '🌀'}
-      </div>
+      <Icon name={success ? 'trofeu' : 'recarregar'} size={30} className="mx-auto" />
       <p className="font-display text-lg font-bold">{success ? 'Desafio vencido!' : 'Quase lá…'}</p>
       <p className="mt-1 text-[0.95rem] leading-snug opacity-95">{message}</p>
       {score !== undefined && <p className="mt-1 text-sm opacity-80">Pontuação: {Math.round(score)} / 100</p>}
       {onRetry && (
         <button className="btn mt-3 bg-[#fff8e6] !text-[#3a2412]" onClick={onRetry}>
-          ↻ Jogar de novo
+          <Icon name="recarregar" size={16} /> Jogar de novo
         </button>
       )}
     </div>

@@ -5,8 +5,8 @@ import { errorSound, successSound, tapSound, vibrate } from '../lib/feedback'
 import { ResultBanner, type GameProps } from './common'
 
 const PALETTE = ['#c0652f', '#1f6f78', '#6b3fa0', '#c8913e', '#2e8b57', '#b03a6b']
-const GUESTS = ['🎩', '🐇', '🐭', '🫖', '🃏', '🌹']
 
+/** Variar o número de grupos (k), observar o K-Means e a curva do cotovelo, e escolher o k certo. */
 export function KMeansGame({ config, book, onFinish }: GameProps<Cfg>) {
   const points = useMemo<Pt[]>(() => {
     const r = mulberry32(11)
@@ -48,8 +48,8 @@ export function KMeansGame({ config, book, onFinish }: GameProps<Cfg>) {
         {run.centers.map((c, i) => (
           <g key={i}>
             <circle cx={c.x} cy={c.y} r="5" fill="#fff8e6" stroke={PALETTE[i]} strokeWidth="1.2" />
-            <text x={c.x} y={c.y + 1.8} fontSize="5" textAnchor="middle">
-              {GUESTS[i]}
+            <text x={c.x} y={c.y + 1.8} fontSize="5" fontWeight="bold" textAnchor="middle" fill={PALETTE[i]}>
+              {i + 1}
             </text>
           </g>
         ))}

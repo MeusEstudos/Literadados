@@ -5,7 +5,10 @@ import { navigate } from '../lib/router'
 import { Corners, Flourish, Ribbon } from './Ornaments'
 import { DataInfo } from './DataInfo'
 import { tapSound } from '../lib/feedback'
+import { Icon } from './Icon'
+import { Footer } from './Footer'
 
+/** Diário de Bordo: relatório de progresso com exportação em .md, imagem, PDF (impressão) e compartilhamento. */
 export function Diary() {
   const progress = useAllProgress()
   const games = useAllGames()
@@ -41,10 +44,10 @@ export function Diary() {
   }
 
   return (
-    <div className="mx-auto min-h-dvh max-w-3xl px-3 pb-28 pt-3 safe-top">
+    <div className="mx-auto min-h-dvh max-w-3xl px-3 pb-28 safe-top-lg">
       <div className="no-print mb-3 flex items-center justify-between">
         <button className="btn btn-ghost !min-h-10 text-sm" onClick={() => history.length > 1 ? history.back() : navigate({ name: 'shelf' })}>
-          ← Voltar
+          <Icon name="voltar" size={16} /> Voltar
         </button>
         <span className="font-display font-bold">Diário de Bordo</span>
         <span className="w-20" />
@@ -102,7 +105,7 @@ export function Diary() {
           {report.mastered.length ? (
             <ul className="mt-2 flex flex-wrap gap-1.5">
               {report.mastered.map((c) => (
-                <li key={c} className="chip">✅ {c}</li>
+                <li key={c} className="chip"><Icon name="check" size={13} /> {c}</li>
               ))}
             </ul>
           ) : (
@@ -113,7 +116,7 @@ export function Diary() {
               <h3 className="mt-4 font-display text-lg font-bold">Em consolidação</h3>
               <ul className="mt-2 flex flex-wrap gap-1.5">
                 {report.inProgress.map((c) => (
-                  <li key={c} className="chip">⏳ {c}</li>
+                  <li key={c} className="chip"><Icon name="ampulheta" size={13} /> {c}</li>
                 ))}
               </ul>
             </>
@@ -139,6 +142,7 @@ export function Diary() {
           <div className="no-print mt-6 border-t border-[var(--page-line)] pt-3">
             <DataInfo compact />
           </div>
+          <Footer className="!pb-0" />
         </div>
       </div>
 
@@ -152,7 +156,7 @@ export function Diary() {
               flash('Markdown exportado!')
             }}
           >
-            ⬇ .md
+            <Icon name="baixar" size={15} /> .md
           </button>
           <button
             className="btn btn-ghost !px-1 text-xs"
@@ -161,13 +165,13 @@ export function Diary() {
               flash('Imagem exportada!')
             }}
           >
-            🖼 Imagem
+            <Icon name="imagem" size={15} /> Imagem
           </button>
           <button className="btn btn-ghost !px-1 text-xs" onClick={() => window.print()}>
-            📄 PDF
+            <Icon name="arquivo" size={15} /> PDF
           </button>
           <button className="btn btn-primary !px-1 text-xs" onClick={share}>
-            ↗ Enviar
+            <Icon name="enviar" size={15} /> Enviar
           </button>
         </div>
       </div>
